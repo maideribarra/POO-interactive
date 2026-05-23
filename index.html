@@ -86,16 +86,16 @@ button:hover {
         <button onclick="toggle('adibidea1')">Ikusi adibidea</button>
 
         <div id="adibidea1" class="hidden code">
-Adibidea: Auto bat 🚗
+Adibidea: Auto bat 🚗</br>
 
-Auto batek:
-- Marka
-- Kolorea
-- Abiadura
+Auto batek:</br>
+- Marka</br>
+- Kolorea</br>
+- Abiadura</br>
 
-Eta egin dezake:
-- Azkartu
-- Gelditu
+Eta egin dezake:</br>
+- Azkartu</br>
+- Gelditu</br>
         </div>
     </div>
 
@@ -123,14 +123,14 @@ Eta egin dezake:
         <button onclick="toggle('kodea')">Ikusi kodea</button>
 
         <div id="kodea" class="hidden code">
-class Autoa {
-  String marka;
-  int abiadura;
+class Autoa {</br>
+  String marka;</br>
+  int abiadura;</br>
 
-  void azkartu() {
-    abiadura++;
-  }
-}
+  void azkartu() {</br>
+    abiadura++;</br>
+  }</br>
+}</br>
         </div>
     </div>
 
@@ -152,17 +152,17 @@ class Autoa {
         <button onclick="toggle('herentzia')">Adibidea</button>
 
         <div id="herentzia" class="hidden code">
-Animalia
- ↓
-Txakurra
+Animalia</br>
+ ↓</br>
+Txakurra</br>
 
-class Animalia {
-  void jan() {}
-}
+class Animalia {</br>
+  void jan() {}</br>
+}</br>
 
-class Txakurra extends Animalia {
-  void zaunka() {}
-}
+class Txakurra extends Animalia {</br>
+  void zaunka() {}</br>
+}</br>
         </div>
     </div>
 
@@ -178,6 +178,35 @@ class Txakurra extends Animalia {
 
         <p id="emaitza"></p>
     </div>
+	<!-- UML INTERAKTIBOA -->
+<div class="card">
+    <h2>UML Diagramma 🧩</h2>
+    <p>Klik egin klaseetan erlazioak ikusteko</p>
+
+    <svg width="100%" height="300" viewBox="0 0 600 300">
+
+        <!-- Animalia -->
+        <rect x="50" y="50" width="150" height="80"
+              fill="#1e40af" rx="10"
+              onclick="nabarmendu('animalia')" />
+        <text x="90" y="95" fill="white">Animalia</text>
+
+        <!-- Txakurra -->
+        <rect x="350" y="50" width="150" height="80"
+              fill="#1e293b" rx="10"
+              onclick="nabarmendu('txakurra')" />
+        <text x="390" y="95" fill="white">Txakurra</text>
+
+        <!-- Herentzia lerroa -->
+        <line x1="200" y1="90" x2="350" y2="90"
+              stroke="white" stroke-width="2" />
+
+        <text x="240" y="70" fill="#38bdf8">heredatzen du →</text>
+
+    </svg>
+
+    <p id="umlInfo"></p>
+</div>
 
 </div>
 
@@ -203,6 +232,17 @@ function erantzuna(tipoa) {
         emaitza.textContent = "✔️ Zuzen! Klasea molde bat da.";
     } else {
         emaitza.textContent = "❌ Ez da zuzena, saiatu berriro.";
+    }
+}
+function nabarmendu(klasea) {
+    const info = document.getElementById("umlInfo");
+
+    if (klasea === "animalia") {
+        info.textContent = "🐾 Animalia klaseak oinarrizko ezaugarriak ditu (jan, lo egin...).";
+    }
+
+    if (klasea === "txakurra") {
+        info.textContent = "🐶 Txakurra Animalia klasea heredatzen du eta zaunka egin dezake.";
     }
 }
 </script>
