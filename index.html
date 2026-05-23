@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>POO Infografia Interaktiboa</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #0f172a;
+    color: white;
+}
+
+header {
+    background: linear-gradient(90deg, #2563eb, #1e40af);
+    padding: 20px;
+    text-align: center;
+}
+
+h1 {
+    margin: 0;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+button {
+    background: #3b82f6;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #2563eb;
+}
+
+.hidden {
+    display: none;
+}
+
+.code {
+    background: black;
+    padding: 10px;
+    border-radius: 8px;
+    font-family: monospace;
+    margin-top: 10px;
+}
+
+.highlight {
+    color: #38bdf8;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📘 Programazio Orientatua Objektuetara (POO)</h1>
+    <p>Infografia interaktiboa adibideekin</p>
+</header>
+
+<div class="container">
+
+    <!-- ZER DA POO -->
+    <div class="card">
+        <h2>Zer da POO?</h2>
+        <p>Programazio Orientatua Objektuetara kodea <span class="highlight">objektuetan</span> antolatzen duen programazio eredua da.</p>
+
+        <button onclick="toggle('adibidea1')">Ikusi adibidea</button>
+
+        <div id="adibidea1" class="hidden code">
+Adibidea: Auto bat 🚗
+
+Auto batek:
+- Marka
+- Kolorea
+- Abiadura
+
+Eta egin dezake:
+- Azkartu
+- Gelditu
+        </div>
+    </div>
+
+    <!-- KLASEA ETA OBJEKTUA -->
+    <div class="card">
+        <h2>Klasea vs Objektua</h2>
+        <p>Klasea moldea da. Objektua, benetako instantzia.</p>
+
+        <button onclick="toggle('autoak')">Adibide interaktiboa</button>
+
+        <div id="autoak" class="hidden">
+            <p>Sortu autoak:</p>
+            <button onclick="sortuAutoa()">Autoa sortu</button>
+            <ul id="zerrendaAutoak"></ul>
+        </div>
+    </div>
+
+    <!-- ATRIBUTUAK -->
+    <div class="card">
+        <h2>Atributuak eta Metodoak</h2>
+
+        <p><b>Atributuak:</b> objektuaren datuak</p>
+        <p><b>Metodoak:</b> objektuaren ekintzak</p>
+
+        <button onclick="toggle('kodea')">Ikusi kodea</button>
+
+        <div id="kodea" class="hidden code">
+class Autoa {
+  String marka;
+  int abiadura;
+
+  void azkartu() {
+    abiadura++;
+  }
+}
+        </div>
+    </div>
+
+    <!-- ENKAPSULAZIOA -->
+    <div class="card">
+        <h2>Enkapsulazioa 🔒</h2>
+        <p>Datuak babesteko erabiltzen da.</p>
+
+        <button onclick="alert('Enkapsulazioak datuak babesten ditu private eta getter/setter erabiliz')">
+            Zergatik da garrantzitsua?
+        </button>
+    </div>
+
+    <!-- HERENTZIA -->
+    <div class="card">
+        <h2>Herentzia 🧬</h2>
+        <p>Kodea berrerabiltzeko aukera ematen du.</p>
+
+        <button onclick="toggle('herentzia')">Adibidea</button>
+
+        <div id="herentzia" class="hidden code">
+Animalia
+ ↓
+Txakurra
+
+class Animalia {
+  void jan() {}
+}
+
+class Txakurra extends Animalia {
+  void zaunka() {}
+}
+        </div>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="card">
+        <h2>Mini Quiz 🎯</h2>
+
+        <p>Zer da klase bat?</p>
+
+        <button onclick="erantzuna('oker')">Objektu bat</button>
+        <button onclick="erantzuna('zuzen')">Molde bat</button>
+        <button onclick="erantzuna('oker')">Metodo bat</button>
+
+        <p id="emaitza"></p>
+    </div>
+
+</div>
+
+<script>
+function toggle(id) {
+    document.getElementById(id).classList.toggle("hidden");
+}
+
+let zenbakia = 0;
+
+function sortuAutoa() {
+    zenbakia++;
+    const lista = document.getElementById("zerrendaAutoak");
+    const li = document.createElement("li");
+    li.textContent = "🚗 Auto sortua #" + zenbakia;
+    lista.appendChild(li);
+}
+
+function erantzuna(tipoa) {
+    const emaitza = document.getElementById("emaitza");
+
+    if (tipoa === "zuzen") {
+        emaitza.textContent = "✔️ Zuzen! Klasea molde bat da.";
+    } else {
+        emaitza.textContent = "❌ Ez da zuzena, saiatu berriro.";
+    }
+}
+</script>
+
+</body>
+</html>
